@@ -3,11 +3,11 @@ newly generated fields"""
 import asyncio
 
 import pandas as pd
-import field_generator
+import Backend.Python.field_generator as field_generator
 import json
-import config
-import get_char_data
-import misc_functions
+import Backend.Python.config as config
+import Backend.Python.get_char_data as get_char_data
+import Backend.Python.misc_functions as misc_functions
 
 def initialize_global_dataframe(path = config.ORIGINAL_CARDS_PATH):
     print ("Initializing data frame...")

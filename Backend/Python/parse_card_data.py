@@ -1,5 +1,5 @@
 import csv
-import config
+import Backend.Python.config as config
 import pypinyin
 
 

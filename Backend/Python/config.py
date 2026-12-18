@@ -9,7 +9,7 @@ from pathlib import Path
 #Add/Remove fields from this list so the program knows what it should and should not generate
 generated_fields = [
 
-    "Meaning/Sentence/Sentence Meaning/Notes", #REQUIRED. Generates word translation, and example sentence ,and notes on the word
+    "Meaning/Sentence/Sentence Meaning/Notes", #REQUIRED. Generates word translation, and example sentence, and notes on the word
     "Notes Pinyin", #Adds ruby pinyin for the notes
     "Character Info", #Adds info on the character from the Makemeahanzi dataset. Removed for not being that good a data set
     "Sentence Pronunciation", #Adds ruby pinyin field for how to pronunce the sentence

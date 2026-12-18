@@ -1,4 +1,4 @@
-import config
+import Backend.Python.config as config
 import re
 from pypinyin import lazy_pinyin, Style
 

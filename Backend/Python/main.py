@@ -1,5 +1,5 @@
-import table_generator
-import parse_card_data
+import Backend.Python.table_generator as table_generator
+import Backend.Python.parse_card_data as parse_card_data
 
 if __name__ == "__main__":
 

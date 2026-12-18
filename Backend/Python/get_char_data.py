@@ -1,6 +1,6 @@
 import json
 from pathlib import Path
-import config
+import Backend.Python.config as config
 CHAR_LOOKUP = None
 
 def compile_char_data():

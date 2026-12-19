@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cardsmith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Cardsmith</h1>
+    <p>Add AI-generated fields to your Anki deck.</p>
+  </header>
+
+  <main>
+    <!-- Each <section> below is filled in by one JS file (see README). -->
+    <section class="panel" id="settings">
+      <h2>Settings</h2>
+      <div id="settings-body"></div>
+    </section>
+
+    <section class="panel" id="upload">
+      <h2>Deck</h2>
+      <div id="upload-body"></div>
+    </section>
+
+    <section class="panel" id="fields">
+      <h2>AI fields</h2>
+      <div id="fields-body"></div>
+    </section>
+
+    <section class="panel" id="preview">
+      <h2>Preview</h2>
+      <div id="preview-body"></div>
+    </section>
+  </main>
+
+  <!-- Load order matters: each file may use the ones above it. -->
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/deckIO.js"></script>
+  <script src="js/fieldTypes.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/uploader.js"></script>
+  <script src="js/fieldBuilder.js"></script>
+  <script src="js/deckTable.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

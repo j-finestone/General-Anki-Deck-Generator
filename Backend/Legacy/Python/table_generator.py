@@ -2,20 +2,14 @@
 newly generated fields"""
 import asyncio
 
-import pandas as pd
-import Backend.Python.field_generator as field_generator
+import df_initializer 
+import field_generator as field_generator
 import json
-import Backend.Python.config as config
-import Backend.Python.get_char_data as get_char_data
-import Backend.Python.misc_functions as misc_functions
+import Backend.Legacy.Python.config as config
+import get_char_data as get_char_data
+import misc_functions as misc_functions
 
-def initialize_global_dataframe(path = config.ORIGINAL_CARDS_PATH):
-    print ("Initializing data frame...")
-    #Make copy of original cards.csv as a dataframe file
-    global df_cards
-    #df_cards = pd.read_csv(config.FIELD_DATA_OUTPUT)
-    df_cards = pd.read_csv(path )
-    return df_cards
+
 
 
 
@@ -46,12 +40,7 @@ async def add_ai_field_batch(df, start, batch_size):
         df.at[index, "Notes"] = item["notes"]
 
 
-#Adds character info
-def add_character_info(df):
-    print ("Adding character info...")
-    for index, word in enumerate(df["Word"]):
-        df.at[index, "Character Info"] = get_char_data.word_char_analysis_html(word)
-    print("Character info added!")
+
 
 def add_pinyin_to_notes(df):
     #Adding pinyin to notes with ruby
@@ -59,7 +48,6 @@ def add_pinyin_to_notes(df):
         df.at[index, "Notes"] = misc_functions.add_ruby(str(df.at[index, "Notes"]))
     print("Pinyin added to notes!")
 
-    pass
 
 def add_sentence_pronunciation(df):
     #Adding pronuncition to notes with ruby
@@ -67,7 +55,7 @@ def add_sentence_pronunciation(df):
         df.at[index, "Sentence Pronunciation"] = misc_functions.add_ruby(str(df.at[index, "Sentence"]))
     print("Pinyin added to Sentences!")
 
-    pass
+
 
 def add_word_pinyin_ruby(df):
     #Adding pronuncition to notes with ruby
@@ -94,7 +82,7 @@ def genarate_fields(start, amount):
     """Generates all the fields that were in config.generated_fields. """
 
     #Initialize Pandas dataframe that will become the output
-    output_df = initialize_global_dataframe(config.ORIGINAL_CARDS_PATH)
+    output_df = df_initializer(config.ORIGINAL_CARDS_PATH)
 
     if ("Meaning/Sentence/Sentence Meaning/Notes" in config.generated_fields):
         asyncio.run(add_ai_fields_async(output_df, start, amount ))
@@ -110,13 +98,9 @@ def genarate_fields(start, amount):
     if "Word Pronunciation" in config.generated_fields:
         add_word_pinyin_ruby(output_df)
 
-    if "Character Info" in config.generated_fields:
-        add_character_info(output_df)
     #Save result to CSV
     output_df.to_csv(config.FINAL_OUTPUT, index=False, encoding="utf-8-sig")
     print("Data succesfully written!")
 
 
-
-    pass
 

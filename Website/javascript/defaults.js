@@ -6,7 +6,6 @@ import { ENG, SIZES, PH } from "./constants.js";
  */
 /** Factories for creating fresh default settings for each component type. */
 const DEF = {
-    /** Sentence component settings. */
     sent: () => ({
         out: "Sentence",
         core: 500,
@@ -17,19 +16,14 @@ const DEF = {
         models: [{ e: ENG[0], v: "" }],
         instr: PH.sent,
     }),
-    /** Pronunciation component settings. */
     pron: () => ({ src: "Word", out: "Reading", style: "Romanization" }),
-    /** Translation component settings. */
     trans: () => ({ src: "Word", out: "Meaning", prompt: PH.trans }),
-    /** Custom AI-field component settings. */
     ai: () => ({
         access: ["Word", "Meaning"],
         out: "Mnemonic",
         prompt: PH.ai,
     }),
-    /** Image component settings. */
     img: () => ({ size: SIZES[1], src: "Meaning" }),
-    /** Audio component settings. */
     aud: () => ({
         src: "Word",
         out: "Word audio",

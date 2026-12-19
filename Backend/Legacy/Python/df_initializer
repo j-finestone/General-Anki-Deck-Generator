@@ -1,0 +1,11 @@
+import pandas as pd
+import Backend.Legacy.Python.config as config
+def initialize_global_dataframe(source = config.ORIGINAL_CARDS_PATH):
+    print ("Initializing data frame...")
+    #Make copy of original cards.csv as a dataframe file
+    global df_cards
+    #df_cards = pd.read_csv(config.FIELD_DATA_OUTPUT)
+    df_cards = pd.read_csv(source )
+    return df_cards
+
+

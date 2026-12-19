@@ -2,7 +2,8 @@ import { state, toast } from "./state.js";
 import { setDeck } from "./deck-loading.js";
 import { getConfig } from "./form-config.js";
 
-/* 11. Integration hooks.
+
+/* Integration hooks.
  * window.Cardsmith exposes replaceable functions for deck loading,
  * generation, paste, and export implementations.
  */
@@ -12,7 +13,8 @@ const Cardsmith = {
     setDeck,
     toast,
     /** Placeholder deck-loader hook; reports the selected file and TODO result. */
-    onLoadDeck(file) {
+    async onLoadDeck(file) {
+        //Placeholder
         toast(
             `TODO: parse ${file.name} (.apkg / .csv), then call Cardsmith.setDeck({name,total,fields,rows})`,
         );

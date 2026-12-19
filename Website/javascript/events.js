@@ -58,3 +58,5 @@ $("add").onclick = () => {
     renderComps();
 };
 $("start").oninput = $("num").oninput = renderTable;
+
+

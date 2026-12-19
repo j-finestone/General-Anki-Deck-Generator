@@ -1,6 +1,6 @@
 import genanki
 import pandas
-import Backend.Python.config as config
+import Backend.Legacy.Python.config as config
 
 """THIS FILE IS KEPT FOR LEGECY PURPOSES. IT IS BEST TO IMPORT THE CVS FILE TO ANKI DIRECTLY"""
 #Create Model (Defining the structure of the notes) 

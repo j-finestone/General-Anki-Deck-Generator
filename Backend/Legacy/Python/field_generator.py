@@ -1,8 +1,8 @@
 #Generate sentance and notes using OpenAI's API.
 import openai
-import Backend.Python.config as config
+import config as config
 import pandas as pd
-import Backend.Python.misc_functions as misc_functions
+import misc_functions as misc_functions
 
 # Set up the OpenAI API client
 client = openai.AsyncOpenAI()

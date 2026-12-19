@@ -11,7 +11,6 @@ generated_fields = [
 
     "Meaning/Sentence/Sentence Meaning/Notes", #REQUIRED. Generates word translation, and example sentence, and notes on the word
     "Notes Pinyin", #Adds ruby pinyin for the notes
-    "Character Info", #Adds info on the character from the Makemeahanzi dataset. Removed for not being that good a data set
     "Sentence Pronunciation", #Adds ruby pinyin field for how to pronunce the sentence
     "Word Pronunciation" #Adds a field for how to pronunce the word using ruby pinyin
 
@@ -27,11 +26,11 @@ scaffolding_words =  [ "猫", "水","苹果","是", "我", "人", "中国", "火
 
 
 #Technical variable 
-prompt_batch_size = 40 #How many cards the AI will generate fields for per prompt
+prompt_batch_size = 10 #How many cards the AI will generate fields for per prompt
 
 #These settings are currently Cheapest models for testing purposes
-model="gpt-5.6-terra" #The final generation used model="gpt-5.6-terra",
-reasoning_effort="medium"#The final generation used reasoning_effort=medium
+model="gpt-6-luna" #The final generation used model="gpt-5.6-terra",
+reasoning_effort="none"#The final generation used reasoning_effort=medium
 
 
 

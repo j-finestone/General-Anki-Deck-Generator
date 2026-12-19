@@ -73,4 +73,13 @@ rows: [
 ],
 };
 
-export { MODELS, ENG, PRON_LIBS, SIZES, TIP, PH, T, SAMPLE_DECK };
+
+
+//File paths
+//Directories
+const ROOT_DIR = "";
+
+
+
+
+export { MODELS, ENG, PRON_LIBS, SIZES, TIP, PH, T, SAMPLE_DECK};

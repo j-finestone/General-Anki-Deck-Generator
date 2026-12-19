@@ -2,7 +2,7 @@ import { $, state, esc } from "./state.js";
 import { B, outs } from "./builders.js";
 import { T } from "./constants.js";
 
-/* 5. Rendering.
+/* Rendering.
  * Drawing is derived from state.deck and state.comps rather than stored DOM data.
  */
 /** Renders the deck preview, selection controls, range summary, and estimates. */

@@ -7,10 +7,14 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <title>Cardsmith – Anki deck builder (mockup)</title>
+    <link rel="icon" type="image/svg+xml" href="qt/bundle/win/anki-icon.ico">
     <meta
       name="claude:search"
       content="Mockup of a web tool that builds and edits Anki flashcard decks for any language. You enter an AI provider and API key, load a word list, CSV or .apkg deck, pick fields to add (pronunciation, example sentences, audio, images), and preview cards in a scrollable table. Looks like ruled index cards. No real functionality."
     />
+<!-- 1. Load the Pyodide library -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v314.0.8/full/pyodide.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,7 +22,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css">
-    <script type="module" src="javascript/script.js"></script>
+    
 
   </head>
   <body>
@@ -242,5 +246,6 @@ You are a careful language-teaching assistant who writes accurate Anki card cont
     </main>
     <div id="toast" role="status" aria-live="polite"></div>
 
+    <script type="module" src="javascript/script.js"></script>
   </body>
 </html>

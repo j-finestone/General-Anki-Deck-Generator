@@ -1,43 +1,64 @@
-/*
- * ui.js — tiny DOM helpers shared by every component.
- * Nothing here knows about decks or AI; it just builds HTML elements.
- */
-(function () {
-  /** el("div", {class: "x", onclick: fn}, child1, "text") -> <div>. */
-  function el(tag, props = {}, ...children) {
-    const node = document.createElement(tag);
+//Bsic ui helpers 
+//Elements will be proceeded by el
+
+//Create Element
+function el (tag, props= {}, ...children) {
+    //Create element
+    const el = document.createElement(tag);
+    
+    //Assign atributes
     for (const [key, value] of Object.entries(props)) {
-      if (key === "class") node.className = value;
-      else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
-      else if (key in node) node[key] = value;
-      else node.setAttribute(key, value);
+        if (key=="class") el.className =value;
+        else if (key.startsWith("on")) el.addEventListener(key.slice(2), value) 
+        else if (key in el) el[key] = value;
+        else el.setAttribute(key, value);
     }
-    node.append(...children);
-    return node;
-  }
-
-  /** The little (i) circle. Hover or focus it to read `text`. */
-  function infoIcon(text) {
-    return el("i", { class: "info", tabindex: "0", "data-tip": text }, "i");
-  }
-
-  /** A label (with optional (i) tooltip) stacked above a form control. */
-  function labeled(labelText, control, tip) {
-    const label = el("div", { class: "label" }, labelText);
-    if (tip) label.append(infoIcon(tip));
-    return el("div", {}, label, control);
-  }
-
-  /** A <select>. options: array of strings or {id, label}. */
-  function select(options, value, onChange) {
-    const node = el("select", { onchange: (e) => onChange(e.target.value) });
-    for (const opt of options) {
-      const { id, label } = typeof opt === "string" ? { id: opt, label: opt } : opt;
-      node.append(el("option", { value: id }, label));
+    if (children) {
+        el.append(...children)
     }
-    node.value = value;
-    return node;
-  }
+    return el;
+}
 
-  Cardsmith.ui = { el, infoIcon, labeled, select };
-})();
+//Create a label, potentially with a tool tip icon 
+function createLabel(text, tip) {
+    //Create label
+    const label = el("label", {class:"label", innerText: text});
+    //Create container
+    const container = el("div", {class: "label-container"},label)
+
+    //Create tip if applicible
+    if (text) {
+        container.append(createTip(tip));
+    
+    } 
+    return container;
+
+}
+/** el("div", {class: "x", onclick: fn}, child1, "text") -> <div>. */
+function createDropdown (labelTxt, options, tip) {
+    //Create boxes
+    //create label
+    const label = createLabel(labelTxt, tip);
+    
+
+    //Create options
+    const input= el("select");
+    options.forEach(element => {
+        input.append(el("option", {innerText:element, value:element.toLowerCase()}));
+    });
+    
+
+    //Create its dropdown
+    const container = el("div", {class: "dropdown"}, label, input)
+    return container;
+}
+
+function createCheckBoxes (label, options, tip) {
+
+}
+function createTip(tip) {
+    //Create tip part
+    return el("span", {className: "tooltip", title: tip, textContent: "i"});
+}
+
+export {createDropdown, createCheckBoxes, createTip}

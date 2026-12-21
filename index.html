@@ -38,15 +38,13 @@
   </main>
 
   <!-- Load order matters: each file may use the ones above it. -->
-  <script src="js/config.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/deckIO.js"></script>
-  <script src="js/fieldTypes.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/uploader.js"></script>
-  <script src="js/fieldBuilder.js"></script>
-  <script src="js/deckTable.js"></script>
-  <script src="js/main.js"></script>
+  <script type="module" src="js/config.js"></script>
+  <script type="module" src="js/ui.js"></script>
+  <script type="module" src="js/state.js"></script>
+  <script type="module" src = "js/Windows/settings.js"></script>
+  <script type="module" src = "js/Windows/deck.js"></script>
+  <script type="module" src = "js/Windows/preview.js"></script>
+  <script type="module" src = "js/Windows/fieldTypes.js"></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

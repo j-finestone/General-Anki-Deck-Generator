@@ -25,7 +25,7 @@ body {
   background-color: var(--bg);
   font-family: var(--font);
   margin-block: 2%;
-  margin-inline: 5%;
+  margin-inline: 13%;
 
 }
 h1 {
@@ -56,65 +56,93 @@ main {
   border-style: solid;
   border-color:var(--line);
 }
+/*Grid holding elements within panel body*/
 .grid {
-  display:flex;
-  flex-wrap: wrap;
-  gap: 15px;
+  display: grid; 
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px; 
 }
-label {
+/*Used for labels*/
+h6 {
   color: var(--ink);
-  font-weight: bold;
+  margin: 0;
+  padding: 0px;
+  font-size: .9em;
+  font-weight: normal;
 }
-.label-container {
-  display: flex;
 
-}
 .tooltip {
   color: var(--muted);
   border-radius: 50%;
   border-style: solid;
   border-width: var(--border-width);
+  font-weight: bold;
 
   display: inline-grid;
   text-align: center;
   margin-left: 1.5em;
-  width: 1.05em;
-  height: 1.05em;
+  width: 1em;
+  height: 1em;
   padding: .01em;
-  font-size: .99em;
+  font-size: .8em;
   user-select: none;
   cursor: help;
   
 }
 /*The div storing the item drop down and its label */
-.dropdown {
+.dropdown .input {
   display: flex;
   flex-direction: column;
   width: 220px;
   height: 60px;
 }
 
-select {
-
-  border-radius: var(--radius);
-  height: 100%;
+select,
+input[type=text],
+input[type=password]  {
+  box-sizing: border-box;
   width: 100%;
-  margin-top: 3%
+  height: 42px;
+  padding: 0 12px;
+  font: inherit;
+  line-height: 1.2;
+  border: var(--border-width) solid var(--line);
+  border-radius: var(--radius, 8px);
 
-
+  /*Make boxes all same size*/
+  overflow: scroll;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.settings-body {
 
-
+input::placeholder {
+  color: var(--muted);
 }
-.deck-body {
 
-
+.label-container {
+  display: flex;
 }
-.fields-panel-body {}
-
-.preview-body {
+.list-label-pair {
+  display:flex;
+  padding-right: 8px;
+}
+input[type=checkbox] {
+  padding:0px;
   
 }
 
+.checkbox-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+p {
+  color: var(--muted);
+}
 
+details {
+  margin-top: 2%;
+}
+textarea {
+  width: 100%;
+  resize: vertical;
+}
